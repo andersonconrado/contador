@@ -1,0 +1,322 @@
+:root {
+    --primary-color: #1e3a5f;
+    --text-color: #334155;
+    --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ffedd5 50%, #fed7aa 100%);
+    --font-main: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    overflow-x: hidden; /* Previne scroll horizontal em animações */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    letter-spacing: 0.5px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-color);
+    margin: 0 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #0284c7;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.countdown-section h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+/* Glassmorphism Effect */
+.counter-box {
+    display: flex;
+    align-items: center;
+    background: rgba(30, 58, 95, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 30px 50px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    padding: 15px 30px;
+    border-radius: 16px;
+    margin: 0 15px;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.05);
+    min-width: 120px; /* Garante largura mínima para números grandes */
+}
+
+.time-block span {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.time-block label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.separator {
+    font-size: 3rem;
+    color: #ffd700;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.timeline-section {
+    margin: 60px 0;
+    width: 100%;
+    max-width: 900px;
+}
+
+.timeline-section h3 {
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.timeline-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.avatar-left img, .avatar-right img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    object-fit: cover;
+}
+
+.avatar-left p, .avatar-right p {
+    font-weight: 600;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+.progress-container {
+    flex: 1;
+    margin: 0 30px;
+    position: relative;
+}
+
+.progress-bar {
+    height: 20px;
+    background: #e2e8f0;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    /* overflow: hidden; -> Removido para o marcador flutuar livremente */
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%; /* Alterado pelo JS para começar zerado */
+    background: linear-gradient(to right, #38bdf8, #3b82f6, #8b5cf6);
+    border-radius: 15px;
+    transition: width 0.5s linear; /* Animação suave para movimento contínuo */
+}
+
+.progress-marker {
+    position: absolute;
+    top: -35px;
+    left: 0%; /* Alterado pelo JS para começar zerado */
+    background: #22c55e;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transform: translateX(-50%); /* Centraliza o marcador sobre o ponto exato */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    white-space: nowrap; /* Impede quebra de linha */
+    transition: left 0.5s linear; /* Animação suave para movimento contínuo */
+    z-index: 10;
+}
+
+.progress-marker::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px 5px 0;
+    border-style: solid;
+    border-color: #22c55e transparent transparent transparent;
+}
+
+.years-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    padding: 0 10px; /* Alinha melhor com as bordas da barra */
+}
+
+/* Interação do Botão / Telefone */
+.interacao-container {
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#btn-esperar {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+}
+
+#btn-esperar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+}
+
+.numero-oculto {
+    display: none;
+    opacity: 0;
+}
+
+.numero-revelado {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 2px solid #86efac;
+    box-shadow: 0 8px 20px rgba(22, 101, 52, 0.15);
+    animation: fadeScale 0.4s ease forwards;
+}
+
+@keyframes fadeScale {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+footer {
+    padding: 25px;
+    font-size: 0.9rem;
+    color: #64748b;
+    text-align: center;
+    background: rgba(255,255,255,0.3);
+    margin-top: auto;
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 768px) {
+    header { padding: 15px; }
+    nav { display: none; }
+    .menu-icon { display: block; color: var(--primary-color); }
+    
+    .countdown-section h2 { font-size: 1.8rem; }
+    
+    .counter-box {
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 16px;
+    }
+    
+    .time-block {
+        margin: 8px 0;
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .time-block span { font-size: 3rem; }
+    
+    .separator { display: none; }
+    
+    .timeline-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .progress-container {
+        width: 100%;
+        margin: 0;
+    }
+    
+    .progress-marker { top: -30px; font-size: 0.7rem; }
+    
+    .avatar-left img, .avatar-right img { width: 90px; height: 90px; }
+    
+    #btn-esperar { font-size: 1rem; padding: 15px 30px; }
+    .numero-revelado { font-size: 1.4rem; padding: 10px 30px; }
+}

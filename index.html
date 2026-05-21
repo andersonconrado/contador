@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Jornada de Espera</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span>💖 MINHA JORNADA DE ESPERA</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="countdown-section">
+            <h2>RESTAM</h2>
+            <div class="counter-box">
+                <div class="time-block">
+                    <span id="anos">0</span>
+                    <label>ANOS</label>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-block">
+                    <span id="dias">000</span>
+                    <label>DIAS</label>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-block">
+                    <span id="horas">00</span>
+                    <label>HORAS</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-section">
+            <h3>O TEMPO ESTÁ PASSANDO...</h3>
+            <div class="timeline-wrapper">
+                <div class="avatar-left">
+                    <img src="/conrado.png" alt="Início">
+                    <p>INÍCIO</p>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                        <div class="progress-marker" id="progress-marker">Estamos aqui</div>
+                    </div>
+                    <div class="years-labels">
+                        <span>2026</span>
+                        <span>2027</span>
+                        <span>2028</span>
+                    </div>
+                </div>
+
+                <div class="avatar-right">
+                    <img src="/Dinuely.png" alt="Destino">
+                    <p>DESTINO</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="interacao-container" id="area-contato">
+            <button id="btn-esperar">PREFIRO NÃO ESPERAR</button>
+            <div id="numero-revelado" class="numero-oculto"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Nosso Reencontro | tiha que botar em algum lugar pra nao esquecer!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
